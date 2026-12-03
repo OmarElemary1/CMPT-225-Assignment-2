@@ -31,31 +31,49 @@ public class AVLTree<K extends Comparable<K>, V> {
     /** Returns the number of keys in the tree. O(1). */
     public int size() {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.size");
+        return size;
     }
 
     /** Returns true if the tree has no keys. O(1). */
     public boolean isEmpty() {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.isEmpty");
+        return size == 0;
     }
 
     /** Returns the height of the tree: -1 if it is empty, 0 if it has one node. O(1). */
     public int height() {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.height");
+        return height(root);
     }
 
     /** Returns the value stored with key, or null if key is not in the tree. O(log n). */
     public V get(K key) {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.get");
+        if (key == null) {
+            throw new IllegalArgumentException("key must not be null");
+        }
+
+        AVLNode<K, V> current = root;
+
+        while (current != null) {
+            int cmp = key.compareTo(current.key);
+
+            if (cmp < 0) {
+                current = current.left;
+            } else if (cmp > 0) {
+                current = current.right;
+            } else {
+                return current.value;
+            }
+        }
+
+        return null;
     }
 
     /** Returns true if key is in the tree. O(log n). */
     public boolean containsKey(K key) {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.containsKey");
+        return get(key) !=null; 
     }
 
     /**
@@ -79,7 +97,17 @@ public class AVLTree<K extends Comparable<K>, V> {
      */
     public K minKey() {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.minKey");
+        if (root == null) {
+            throw new NoSuchElementException();
+        }
+
+        AVLNode<K, V> current = root;
+
+        while (current.left != null) {
+            current = current.left;
+        }
+
+        return current.key;
     }
 
     /**
@@ -89,7 +117,17 @@ public class AVLTree<K extends Comparable<K>, V> {
      */
     public K maxKey() {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.maxKey");
+        if (root == null) {
+            throw new NoSuchElementException();
+        }
+
+        AVLNode<K, V> current = root;
+
+        while (current.right != null) {
+            current = current.right;
+        }
+
+        return current.key;
     }
 
     /**
@@ -135,7 +173,23 @@ public class AVLTree<K extends Comparable<K>, V> {
      */
     private AVLNode<K, V> put(AVLNode<K, V> node, K key, V value) {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.put(node, key, value)");
+        if (node == null) {
+            size++;
+            return new AVLNode<>(key, value);
+        }
+
+        int cmp = key.compareTo(node.key);
+
+        if (cmp < 0) {
+            node.left = put(node.left, key, value);
+        } else if (cmp > 0) {
+            node.right = put(node.right, key, value);
+        } else {
+            node.value = value;
+            return node;
+        }
+
+        return rebalance(node);
     }
 
     /**
@@ -144,7 +198,25 @@ public class AVLTree<K extends Comparable<K>, V> {
      */
     private AVLNode<K, V> rebalance(AVLNode<K, V> node) {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.rebalance");
+         updateHeight(node);
+
+        int balance = balanceFactor(node);
+
+        if (balance > 1) {
+            if (balanceFactor(node.left) < 0) {
+                node.left = rotateLeft(node.left);
+            }
+            return rotateRight(node);
+        }
+
+        if (balance < -1) {
+            if (balanceFactor(node.right) > 0) {
+                node.right = rotateRight(node.right);
+            }
+            return rotateLeft(node);
+        }
+
+        return node;
     }
 
     /**
@@ -160,7 +232,15 @@ public class AVLTree<K extends Comparable<K>, V> {
      */
     private AVLNode<K, V> rotateRight(AVLNode<K, V> node) {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.rotateRight");
+        AVLNode<K, V> child = node.left;
+
+        node.left = child.right;
+        child.right = node;
+
+        updateHeight(node);
+        updateHeight(child);
+
+        return child;
     }
 
     /**
@@ -176,19 +256,39 @@ public class AVLTree<K extends Comparable<K>, V> {
      */
     private AVLNode<K, V> rotateLeft(AVLNode<K, V> node) {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.rotateLeft");
+        AVLNode<K, V> child = node.right;
+
+        node.right = child.left;
+        child.left = node;
+
+        updateHeight(node);
+        updateHeight(child);
+
+        return child;
     }
 
     /** Adds the values of the subtree rooted at node to result, in key order. */
     private void inOrder(AVLNode<K, V> node, List<V> result) {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.inOrder");
+        if (node == null) {
+            return;
+        }
+
+        inOrder(node.left, result);
+        result.add(node.value);
+        inOrder(node.right, result);
     }
 
     /** Adds the keys of the subtree rooted at node to result, in pre-order. */
     private void preOrder(AVLNode<K, V> node, List<K> result) {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.preOrder");
+        if (node == null) {
+            return;
+        }
+
+        result.add(node.key);
+        preOrder(node.left, result);
+        preOrder(node.right, result);
     }
 
     /**
@@ -198,7 +298,24 @@ public class AVLTree<K extends Comparable<K>, V> {
      */
     private void range(AVLNode<K, V> node, K low, K high, List<V> result) {
         // TODO
-        throw new UnsupportedOperationException("TODO: AVLTree.range");
+         if (node == null || low.compareTo(high) > 0) {
+            return;
+        }
+
+        int cmpLow = node.key.compareTo(low);
+        int cmpHigh = node.key.compareTo(high);
+
+        if (cmpLow > 0) {
+            range(node.left, low, high, result);
+        }
+
+        if (cmpLow >= 0 && cmpHigh <= 0) {
+            result.add(node.value);
+        }
+
+        if (cmpHigh < 0) {
+            range(node.right, low, high, result);
+        }
     }
 
     // ===================== Given helpers: do not change =====================
