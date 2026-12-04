@@ -45,7 +45,7 @@ Answer each question in two to four sentences.
    
 3. Each course keeps its waitlist in a heap and also in a hash table (`waitlisted`). What does each of the two do efficiently that the other cannot?
    
-   The heap finds the next student to promote fast. peek reads the highest priority entry in O(1) and removeMin takes it out in O(log n), so drop can fill the free seat quickly. A heap can't look up a particular student efficiently. The hash table does the opposite: it checks in O(1) on average whether a given student is already waitlisted (for example, to reject a duplicate request), but it has no order, so finding the highest-priority student would mean scanning every entry in O(n).
+   The heap finds the next student to promote fast. peek reads the highest priority entry in O(1) and removeMin takes it out in O(log n), so drop can fill the free seat quickly. A heap can't look up a particular student efficiently. The hash table checks in O(1) on average whether a given student is already waitlisted, but it has no order, so finding the highest-priority student would mean scanning every entry in O(n).
 
 ## 4. Testing and known problems
 
