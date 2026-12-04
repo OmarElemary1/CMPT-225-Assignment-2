@@ -7,7 +7,7 @@ Fill in every section, then submit this file with your code. Keep the whole repo
 | Name | Student number | Code they wrote | What they tested or reviewed |
 |:--|:--|:--|:--|
 | | | | |
-| Alexander Dyatchenko| 301642488| HashTable.java, Registrar.java| output for cases affected by HashTable.java and Registrar.java|
+| Alexander Dyatchenko| 301642488| HashTable.java, Registrar.java| output for cases affected by HashTable.java and Registrar.java and some custom cases|
 | | | | |
 
 
