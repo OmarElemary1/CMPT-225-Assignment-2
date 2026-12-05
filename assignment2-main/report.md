@@ -8,7 +8,7 @@ Fill in every section, then submit this file with your code. Keep the whole repo
 |:--|:--|:--|:--|
 |Gurbaj Dhillon|301571820|MinHeap.java, WaitlistEntry.java|Tested outputs for size, isEmpty, add, peek, removeMin, toSortedList, siftUp, siftDown, grow and compareTo|
 | Alexander Dyatchenko| 301642488| HashTable.java, Registrar.java| output for cases affected by HashTable.java and Registrar.java and some custom cases|
-| | | | |
+| Omar Elemary | 301637964 | AVLTree.java | Tested put, get, containsKey, remove, valuesInOrder, valuesInRange, and all four AVL rotation cases. |
 
 
 ## Running times
@@ -17,11 +17,11 @@ Give each running time in Big-O. For the data structures, *n* is the number of i
 
 | Operation | Running time |
 |:--|:--|
-| `AVLTree.put` | |
-| `AVLTree.get` | | 
-| `AVLTree.containsKey` | |
-| `AVLTree.valuesInOrder` | |
-| `AVLTree.valuesInRange`| |
+| `AVLTree.put` | O(log n) |
+| `AVLTree.get` | O(log n) |
+| `AVLTree.containsKey` | O(log n) |
+| `AVLTree.valuesInOrder` | O(n) |
+| `AVLTree.valuesInRange` | O(n) worst case |
 | `MinHeap.add` |O(log n)|
 | `MinHeap.removeMin` |O(log n)|
 | `MinHeap.peek` |O(1)|
@@ -38,6 +38,7 @@ Give each running time in Big-O. For the data structures, *n* is the number of i
 Answer each question in two to four sentences.
 
 1. The catalog is an AVL tree, but the students are kept in a hash table. Why is each one the better choice for its job? Name one thing the `courses` command does that a hash table could not do efficiently.
+   The catalog uses an AVL tree because courses need to be stored in sorted order while supporting efficient searches in O(log n). A hash table is better for storing students because it provides O(1) average lookup time using student IDs. The `courses` command can display courses in sorted order in O(n) using an AVL    tree, while a hash table would require additional sorting.
 
 2. `data/catalog.txt` lists the courses in sorted order. What height would a plain (unbalanced) binary search tree have after loading it? What height does your AVL tree have (run `stats`)? Why does the difference matter for `enroll`?
 
@@ -56,6 +57,8 @@ For testing MinHeap.java, we added duplicate values (5, 5, 5, 1, 1) and called r
 For WaitlistEntry.java, we built three entries with the credits from the demo. Sofia with 90, Omar with 33 and Ethan with 30, compareTo ranked them in that order. We built two entries with 30 credits and request numbers 1 and 4 and the entry with request 1 came first. compareTo returned 0 only when both the credits and the request number matched.
 
 For testing HashTable.java we tested removing the first, a middle, and last node of a single chain. We made a key class where its hashCode() returns 16*id so that with 16 buckets, every key lands in bucket 0. In the test we put keys 0 to 4 so the order of the chain was 4, then 3, then 2, then 1, and lastly 0. In 3 separate tables we removed the first key, middle key, and last key. Every time, remove returned the correct value, size() dropped to 4, the removed key was no longer found while the other four keys were still found, and removing the same key again returned null.
+
+For testing AVLTree.java, we inserted duplicate keys and checked that the existing values were updated without increasing the tree size. We also tested searching for keys that did not exist and checked that get returned null and containsKey returned false. Finally, we tested valuesInRange with different boundaries to ensure that only the values within the requested range were returned in sorted order.
   
 - Does anything not work, or work only partly? Say so here.
 
